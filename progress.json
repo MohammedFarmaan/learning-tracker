@@ -30,13 +30,18 @@
         "core": true,
         "dsa": true,
         "design": false,
-        "noai": false
+        "noai": false,
+        "active": true
       }
     },
     "notes": [],
     "sessions": 0,
-    "currentDay": 90,
-    "pathDone": {}
+    "currentDay": 1,
+    "pathDone": {
+      "day_1": {
+        "core": true
+      }
+    }
   },
   "cv": {
     "company": "",
