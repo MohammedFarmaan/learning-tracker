@@ -652,7 +652,7 @@ const CV_KNOWN_SKILLS = [
   { key:"Event-Driven / Async", aliases:["event-driven","event driven","async","asynchronous","workflows","sftp","batch"], owned:true },
   { key:"Entity Framework Core", aliases:["entity framework","ef core","orm","dapper"], owned:true },
   { key:"Git / CI/CD", aliases:["git","github","ci/cd","pipeline"], owned:true },
-  { key:"Redis", aliases:["redis","caching","cache"], owned:false },
+  { key:"Redis", aliases:["redis","caching","cache"], owned:true },
   { key:"Kafka / RabbitMQ", aliases:["kafka","rabbitmq","message broker","queue","sqs"], owned:false },
   { key:"Docker / Kubernetes", aliases:["docker","kubernetes","k8s","containers"], owned:false },
   { key:"AWS", aliases:["aws","amazon web services"], owned:false },
@@ -665,17 +665,17 @@ const MASTER_CV = {
   name: "Mohammed Farmaan K",
   contact: "Chennai, India (Open to Relocation: UK / Netherlands / Germany — Requires Visa Sponsorship) | +91 99443 03601 | mohammed.farmaan.k@gmail.com | LinkedIn | GitHub",
   skills: [
-    { cat:"Backend & APIs", items:["C#", ".NET 8", "ASP.NET Core Web API", "Azure Functions", "RESTful APIs", "Entity Framework Core", "Java (Spring Boot, JWT)"] },
-    { cat:"Frontend", items:["React", "TypeScript", "JavaScript (ES6+)"] },
-    { cat:"Databases & Cloud", items:["SQL Server", "PostgreSQL", "Azure (Service Bus, Event Grid)", "Kubernetes / Argo Workflows"] },
-    { cat:"Testing & Integrations", items:["xUnit", "Automated Unit & Integration Testing", "Event-Driven Workflows", "OAuth 2.0 / AES", "SFTP Batch Pipelines"] }
+    { cat:"Backend & APIs", items:["C#", ".NET 8 / .NET 10", "ASP.NET Core Web API", "Azure Functions", "RESTful APIs", "Entity Framework Core", "Java (Spring Boot, JWT)"] },
+    { cat:"Frontend", items:["React 18", "TypeScript", "JavaScript (ES6+)"] },
+    { cat:"Databases & Cloud", items:["SQL Server", "PostgreSQL", "Redis", "Azure (Service Bus, Event Grid, ADX)", "Kubernetes / Argo Workflows"] },
+    { cat:"Testing & Security", items:["xUnit", "Automated Unit & Integration Testing", "OAuth 2.0", "AES Encryption", "Multi-Tenant SaaS"] }
   ],
   disprzSwe: [
-    { text:"Architected and maintained C#/.NET Web API integrations across 6+ external HR providers (Darwinbox, HiBob, BambooHR, Keka), delivering real-time synchronization across multi-tenant customer environments.", tags:["c#",".net","web api","rest","api","integration","backend","real-time"] },
-    { text:"Built .NET 8 Azure Functions with Azure Service Bus listeners for automated inactivity account locking, reminder notifications, and security audit logging.", tags:[".net","azure","azure functions","service bus","event-driven","async","backend"] },
-    { text:"Engineered event-driven completion and webhook integrations (BAGIC Talent Mart, AIA Singapore ODS), handling read-replica lag, dead-letter prevention, and failure retries.", tags:["event-driven","rest","api","webhook","c#",".net","integration","azure"] },
-    { text:"Built automated SFTP batch ingestion pipelines syncing external eCornell catalogs, certificates, and learner completion records into SQL Server with validation and fault-tolerant parsing.", tags:["sftp","batch","pipeline","integration","sql","data"] },
-    { text:"Refactored custom attribute handling across API, business-logic, and data-access layers alongside module-cloning workflows and CoreLib .NET upgrades across multiple services, adding automated xUnit regression coverage.", tags:["xunit","testing","automated test","ef core","sql","architecture",".net","c#"] }
+    { text:"Built provider-driven .NET 10 HRMS microservices and factory-resolved integrations (Darwinbox, HiBob, BambooHR, Keka) with configurable AES decryption, fallback-manager validation, and a dedicated integration-test harness.", tags:["c#",".net","web api","rest","api","integration","backend","aes","testing"] },
+    { text:"Engineered event-driven .NET 8/10 Azure Service Bus and Event Grid workflows for real-time completions, 360° proficiency calculation, and recurring account-inactivity locking across dual SQL Server and PostgreSQL dialects.", tags:[".net","azure","azure functions","service bus","event-driven","async","sql","postgresql","backend"] },
+    { text:"Hardened distributed reliability by scoping OAuth/OTP Redis cache keys per tenant (dbPointer), preventing dead-lettering on missing completion timestamps, and handling 30s analytics read-replica lag with parameterized xUnit tests.", tags:["redis","caching","event-driven","xunit","testing","multi-tenant","oauth","reliability"] },
+    { text:"Built the HRMS V2 web application end-to-end in React 18 and TypeScript (connector setup, integration settings, ADX sync-log views, and automated test suites).", tags:["react","typescript","javascript","frontend","testing","azure"] },
+    { text:"Upgraded 9 production repositories to DisprzCoreLibrary 1.8.53 (SMTP OAuth / Azure.Identity) and migrated generalized custom-attribute schemas across cloning, data, and business layers with xUnit coverage.", tags:["xunit","testing","ef core","sql","architecture",".net","c#","oauth"] }
   ],
   disprzIntern: [
     { text:"Built a bulk-upload REST API for QuizV2 to streamline large-scale assessment imports.", tags:["rest","api",".net","c#","sql","backend"] },
