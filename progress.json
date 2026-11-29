@@ -40,7 +40,8 @@
     "pathDone": {
       "day_1": {
         "core": true,
-        "design": true
+        "design": true,
+        "noai": true
       }
     }
   },
