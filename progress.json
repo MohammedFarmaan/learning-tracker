@@ -35,7 +35,8 @@
     },
     "notes": [],
     "sessions": 0,
-    "currentDay": 26
+    "currentDay": 90,
+    "pathDone": {}
   },
   "cv": {
     "company": "",
