@@ -663,29 +663,28 @@ const CV_KNOWN_SKILLS = [
 
 const MASTER_CV = {
   name: "Mohammed Farmaan K",
-  contact: "Chennai, India (Open to Relocation: UK / Netherlands / Germany — Requires Visa Sponsorship) | +91 99443 03601 | mohammed.farmaan.k@gmail.com | LinkedIn | GitHub",
+  contact: "Chennai, India (Open to Relocation: UK / Netherlands / Germany — Requires Visa Sponsorship) | +91 99443 03601 | mohammed.farmaan.k@gmail.com | https://github.com/MohammedFarmaan | [LinkedIn URL]",
   skills: [
-    { cat:"Backend & APIs", items:["C#", ".NET 8 / .NET 10", "ASP.NET Core Web API", "Azure Functions", "RESTful APIs", "Entity Framework Core", "Java (Spring Boot, JWT)"] },
+    { cat:"Backend & Distributed", items:["C#", ".NET 8 / .NET 10", "ASP.NET Core Web API", "Azure Functions", "Azure Service Bus", "Event Grid", "Entity Framework Core", "Java (Spring Boot)"] },
     { cat:"Frontend", items:["React 18", "TypeScript", "JavaScript (ES6+)"] },
-    { cat:"Databases & Cloud", items:["SQL Server", "PostgreSQL", "Redis", "Azure (Service Bus, Event Grid, ADX)", "Kubernetes / Argo Workflows"] },
-    { cat:"Testing & Security", items:["xUnit", "Automated Unit & Integration Testing", "OAuth 2.0", "AES Encryption", "Multi-Tenant SaaS"] }
+    { cat:"Databases & Caching", items:["SQL Server", "PostgreSQL", "Redis", "Azure Data Explorer (ADX)", "Kubernetes / Argo Workflows"] },
+    { cat:"Testing & Reliability", items:["xUnit", "Integration Testing", "OAuth 2.0", "AES Encryption", "Multi-Tenant SaaS"] }
   ],
   disprzSwe: [
-    { text:"Built provider-driven .NET 10 HRMS microservices and factory-resolved integrations (Darwinbox, HiBob, BambooHR, Keka) with configurable AES decryption, fallback-manager validation, and a dedicated integration-test harness.", tags:["c#",".net","web api","rest","api","integration","backend","aes","testing"] },
-    { text:"Engineered event-driven .NET 8/10 Azure Service Bus and Event Grid workflows for real-time completions, 360° proficiency calculation, and recurring account-inactivity locking across dual SQL Server and PostgreSQL dialects.", tags:[".net","azure","azure functions","service bus","event-driven","async","sql","postgresql","backend"] },
-    { text:"Hardened distributed reliability by scoping OAuth/OTP Redis cache keys per tenant (dbPointer), preventing dead-lettering on missing completion timestamps, and handling 30s analytics read-replica lag with parameterized xUnit tests.", tags:["redis","caching","event-driven","xunit","testing","multi-tenant","oauth","reliability"] },
-    { text:"Built the HRMS V2 web application end-to-end in React 18 and TypeScript (connector setup, integration settings, ADX sync-log views, and automated test suites).", tags:["react","typescript","javascript","frontend","testing","azure"] },
-    { text:"Upgraded 9 production repositories to DisprzCoreLibrary 1.8.53 (SMTP OAuth / Azure.Identity) and migrated generalized custom-attribute schemas across cloning, data, and business layers with xUnit coverage.", tags:["xunit","testing","ef core","sql","architecture",".net","c#","oauth"] }
+    { text:"Co-designed a configuration-driven .NET 10 HRMS provider architecture (API contracts, sync flow, AES decryption, and integration-test harness) enabling new HR integrations to be onboarded via config without code changes across 100+ daily-synced tenants (up to 50k+ users/tenant).", tags:["c#",".net","web api","rest","api","integration","backend","aes","testing","architecture"] },
+    { text:"Resolved analytics read-replica lag in event-driven completion workflows by gating processing until events reached 30 seconds of age (with timezone-offset handling), preventing stale-data sync failures and verified with 9 parameterized xUnit tests.", tags:[".net","azure","azure functions","service bus","event-driven","xunit","testing","reliability"] },
+    { text:"Hardened multi-tenant reliability by scoping OAuth/OTP Redis cache keys per tenant (dbPointer) to prevent cross-tenant collisions and guarding against missing completion timestamps to eliminate Service Bus dead-lettering.", tags:["redis","caching","service bus","event-driven","multi-tenant","oauth","reliability"] },
+    { text:"Built dual-dialect (SQL Server & PostgreSQL) backend services for 360° proficiency calculation and chunked recurring inactivity locking, and debugged live production incidents using Application Insights and ADX logs.", tags:["sql","postgresql","azure","backend","production","debugging"] },
+    { text:"Built the HRMS V2 frontend independently in React 18 and TypeScript (connector setup flow, integration settings, ADX sync-log views, and automated test suites) to replace manual engineering onboarding.", tags:["react","typescript","javascript","frontend","testing","azure"] }
   ],
   disprzIntern: [
-    { text:"Built a bulk-upload REST API for QuizV2 to streamline large-scale assessment imports.", tags:["rest","api",".net","c#","sql","backend"] },
-    { text:"Developed a cross-tenant cloning utility to replicate structured learning journeys across client instances, reducing manual setup effort.", tags:["c#",".net","sql","backend","multi-tenant"] }
+    { text:"Built a bulk-upload REST API for QuizV2 and expanded cross-tenant Disprz Originals journey cloning across servers, regions, and tenants.", tags:["rest","api",".net","c#","sql","backend","multi-tenant"] }
   ],
   tactiiIntern: [
     { text:"Implemented a Java-based attendance tracking module along with participation-request and wishlist features.", tags:["java","backend","api","sql"] }
   ],
   projects: [
-    { title:"Quiz Poll (Apr 2024)", text:"Full-stack quiz platform built with Spring Boot, Spring Security, JWT authentication, and React featuring role-based access control.", tags:["java","spring boot","react","javascript","jwt","security","full stack"] }
+    { title:"Quiz Poll (Apr 2024)", text:"Full-stack quiz platform built with Spring Boot, Spring Security, JWT authentication, and React with role-based access control.", tags:["java","spring boot","react","javascript","jwt","security","full stack"] }
   ],
-  education: "Master of Computer Applications (MCA) | B.S. Abdur Rahman Institute of Science and Technology | 2024"
+  education: "Master of Computer Applications (MCA), B.S. Abdur Rahman Institute of Science & Technology (2024) | Bachelor of Computer Applications (BCA)"
 };
