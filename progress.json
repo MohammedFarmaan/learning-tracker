@@ -30,7 +30,7 @@
         "core": true,
         "dsa": true,
         "design": false,
-        "noai": true
+        "noai": false
       }
     },
     "notes": [],
