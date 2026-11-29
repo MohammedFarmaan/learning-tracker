@@ -279,6 +279,28 @@ a{color:inherit;text-decoration:none}
 .focus-note-date{font-size:11px;color:var(--text3);margin-right:6px;font-family:monospace}
 @media(max-width:540px){.streak-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
 
+/* CV & COVER LETTER TAILOR */
+.cv-textarea{width:100%;font-family:inherit;font-size:12px;line-height:1.55;padding:10px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--surface2);color:var(--text);resize:vertical;outline:none}
+.cv-textarea:focus{border-color:var(--teal)}
+.cv-preview{background:#fff;color:#111;border:0.5px solid var(--border);border-radius:10px;padding:1.5rem 1.75rem;font-size:12.5px;line-height:1.48;box-shadow:var(--shadow)}
+.cv-preview h1{font-size:19px;font-weight:700;margin-bottom:2px;color:#111}
+.cv-preview .cv-contact{font-size:11.5px;color:#444;margin-bottom:10px}
+.cv-preview h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #d4d4d4;padding-bottom:2px;margin:11px 0 6px;color:#111}
+.cv-preview .cv-role{display:flex;justify-content:space-between;font-weight:600;font-size:12.5px;margin-top:6px;color:#111}
+.cv-preview .cv-sub{font-size:11.5px;color:#555;margin-bottom:3px}
+.cv-preview ul{padding-left:16px;margin:3px 0 6px}
+.cv-preview li{margin-bottom:3px}
+.cv-kw-list{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.cv-kw{font-size:11px;padding:2px 8px;border-radius:12px;font-weight:500}
+.cv-kw.hit{background:var(--easy-bg);color:var(--easy-text)}
+.cv-kw.miss{background:var(--amber-bg);color:var(--amber-text)}
+@media print{
+  body{background:#fff !important}
+  .nav,.page:not(#page-cv),.no-print,#page-cv .page-header,#page-cv .stats{display:none !important}
+  #page-cv{display:block !important;padding:0 !important;max-width:100% !important}
+  .cv-preview{border:none !important;box-shadow:none !important;padding:0 !important}
+}
+
 </style>
 </head>
 <body>
@@ -294,6 +316,7 @@ a{color:inherit;text-decoration:none}
     <div class="ntab" data-page="jobs">Job pipeline</div>
     <div class="ntab" data-page="coding">Practical coding</div>
     <div class="ntab" data-page="focus">🎯 Deep Focus</div>
+    <div class="ntab" data-page="cv">📄 CV &amp; Cover</div>
   </div>
   <div class="sync-status"><button class="auth-btn" id="auth-btn" onclick="startGitHubLogin()">Sign in</button><button class="auth-btn" id="sync-now-btn" onclick="syncNow()" title="Sync progress with GitHub">Sync now</button><button class="btn-ghost" style="padding:4px 7px;font-size:11px" onclick="exportBackup()" title="Export backup">Export</button><label class="btn-ghost" style="padding:4px 7px;font-size:11px;cursor:pointer" title="Import backup">Import<input type="file" accept="application/json" style="display:none" onchange="importBackup(this.files[0]);this.value=''"></label>
     <div class="sync-dot" id="sync-dot"></div>
@@ -575,6 +598,20 @@ a{color:inherit;text-decoration:none}
   </div>
 
   <div id="focus-content"></div>
+</div>
+
+<!-- ═══════════════ CV & COVER LETTER TAILOR PAGE ═══════════════ -->
+<div class="page" id="page-cv">
+  <div class="page-header">
+    <div class="page-header-row">
+      <div>
+        <div class="page-title">UK / NL / DE Resume &amp; JD Tailor</div>
+        <div class="page-sub">Master international CV + instant JD keyword matcher, tailored bullets &amp; cover letter</div>
+      </div>
+      <button class="btn-ghost" onclick="resetSection('cv')">Reset</button>
+    </div>
+  </div>
+  <div id="cv-content"></div>
 </div>
 
 <script>
@@ -1047,7 +1084,7 @@ const AMINA_MILESTONES = [
 const STORAGE_KEY = "uk_prep_tracker_v1";
 const API_BASE = "https://learning-tracker-api-five.vercel.app";
 const SESSION_KEY = "uk_prep_github_session";
-let state = { roadmap:{}, lc:{}, sd:{}, amina:{}, companies:{}, jobs:[], coding:{}, focus:{} };
+let state = { roadmap:{}, lc:{}, sd:{}, amina:{}, companies:{}, jobs:[], coding:{}, focus:{}, cv:{} };
 let syncTimer = null;
 let dirty = false;
 let progressSha = null;
@@ -1086,8 +1123,8 @@ function logoutGitHub(){
   setSyncStatus("synced", "saved on this device");
 }
 function mergeProgress(local, remote){
-  const merged = { roadmap:{}, lc:{}, sd:{}, amina:{}, companies:{}, jobs:[], coding:{}, focus:{}, ...(remote || {}) };
-  ["roadmap","lc","sd","amina","companies","coding","focus"].forEach(key => {
+  const merged = { roadmap:{}, lc:{}, sd:{}, amina:{}, companies:{}, jobs:[], coding:{}, focus:{}, cv:{}, ...(remote || {}) };
+  ["roadmap","lc","sd","amina","companies","coding","focus","cv"].forEach(key => {
     merged[key] = { ...(remote?.[key] || {}), ...(local?.[key] || {}) };
   });
   const jobs = new Map();
@@ -1785,8 +1822,8 @@ function cycleJob(id){const seq=['Saved','Researching','Applied','Recruiter scre
 function deleteJob(id){if(!confirm('Delete this tracked role?'))return;state.jobs=(state.jobs||[]).filter(x=>x.id!==id);scheduleSave();renderJobs()}
 function clearJobs(){if(!confirm('Clear the entire job pipeline?'))return;state.jobs=[];scheduleSave();renderJobs()}
 function exportBackup(){const blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='uk-prep-tracker-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function importBackup(file){const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);const incoming=obj.state||obj;if(!incoming||typeof incoming!=='object')throw Error('Invalid backup');if(!confirm('Import this backup and replace current tracker progress?'))return;state={roadmap:{},lc:{},sd:{},amina:{},companies:{},jobs:[],coding:{},focus:{},...incoming};scheduleSave();initRender();alert('Backup imported.')}catch(e){alert('Could not import backup: '+e.message)}};reader.readAsText(file)}
-function initRender(){renderRoadmap();renderCoChips();renderDiffChips();renderLC();renderSD();renderAmina();renderCoCountryChips();renderCoPriChips();renderCompanies();renderJobs();renderCoding();renderFocus()}
+function importBackup(file){const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);const incoming=obj.state||obj;if(!incoming||typeof incoming!=='object')throw Error('Invalid backup');if(!confirm('Import this backup and replace current tracker progress?'))return;state={roadmap:{},lc:{},sd:{},amina:{},companies:{},jobs:[],coding:{},focus:{},cv:{},...incoming};scheduleSave();initRender();alert('Backup imported.')}catch(e){alert('Could not import backup: '+e.message)}};reader.readAsText(file)}
+function initRender(){renderRoadmap();renderCoChips();renderDiffChips();renderLC();renderSD();renderAmina();renderCoCountryChips();renderCoPriChips();renderCompanies();renderJobs();renderCoding();renderFocus();renderCV()}
 
 // ══════════════════════════════════════════════
 // RESET
@@ -1802,6 +1839,7 @@ function resetSection(sec){
   if(sec==="coding") renderCoding();
   if(sec==="jobs") renderJobs();
   if(sec==="focus") renderFocus();
+  if(sec==="cv") renderCV();
   scheduleSave();
 }
 
@@ -2217,6 +2255,277 @@ function renderFocus(){
 }
 
 // ══════════════════════════════════════════════
+// CV & COVER LETTER TAILOR
+// ══════════════════════════════════════════════
+const CV_KNOWN_SKILLS = [
+  { key:"C#", aliases:["c#","csharp"], owned:true },
+  { key:".NET", aliases:[".net","dotnet","asp.net","aspnet",".net core"], owned:true },
+  { key:"ASP.NET Core Web API", aliases:["web api","asp.net web api","asp.net core"], owned:true },
+  { key:"REST APIs", aliases:["rest","restful","rest api","apis","webhooks","webhook"], owned:true },
+  { key:"SQL Server", aliases:["sql server","tsql","t-sql","mssql"], owned:true },
+  { key:"PostgreSQL", aliases:["postgresql","postgres","psql"], owned:true },
+  { key:"SQL", aliases:["sql","database","indexing","query optimization","query optimisation"], owned:true },
+  { key:"React", aliases:["react","reactjs","react.js"], owned:true },
+  { key:"TypeScript", aliases:["typescript","ts"], owned:true },
+  { key:"JavaScript", aliases:["javascript","es6","js"], owned:true },
+  { key:"Java", aliases:["java","spring boot","spring security"], owned:true },
+  { key:"xUnit / Testing", aliases:["xunit","unit test","integration test","automated test","tdd","testing"], owned:true },
+  { key:"Azure", aliases:["azure"], owned:true },
+  { key:"Event-Driven / Async", aliases:["event-driven","event driven","async","asynchronous","workflows","sftp","batch"], owned:true },
+  { key:"Entity Framework Core", aliases:["entity framework","ef core","orm","dapper"], owned:true },
+  { key:"Git / CI/CD", aliases:["git","github","ci/cd","pipeline"], owned:true },
+  { key:"Redis", aliases:["redis","caching","cache"], owned:false },
+  { key:"Kafka / RabbitMQ", aliases:["kafka","rabbitmq","message broker","queue","sqs"], owned:false },
+  { key:"Docker / Kubernetes", aliases:["docker","kubernetes","k8s","containers"], owned:false },
+  { key:"AWS", aliases:["aws","amazon web services"], owned:false },
+  { key:"Node.js", aliases:["node.js","nodejs","express","fastify"], owned:false },
+  { key:"Go", aliases:["golang"," go "], owned:false },
+  { key:"Python", aliases:["python","django","fastapi"], owned:false },
+  { key:"System Design", aliases:["system design","distributed systems","microservices","scalability"], owned:false }
+];
+
+const MASTER_CV = {
+  name: "Mohammed Farmaan K",
+  contact: "Chennai, India (Open to Relocation: UK / Netherlands / Germany — Requires Visa Sponsorship) | +91 99443 03601 | mohammed.farmaan.k@gmail.com | LinkedIn | GitHub",
+  skills: [
+    { cat:"Backend & APIs", items:["C#", ".NET", "ASP.NET Core Web API", "RESTful APIs", "Entity Framework Core", "Java (Spring Boot, JWT)"] },
+    { cat:"Frontend", items:["React", "TypeScript", "JavaScript (ES6+)"] },
+    { cat:"Databases & Cloud", items:["SQL Server", "PostgreSQL", "Azure"] },
+    { cat:"Testing & Integrations", items:["xUnit", "Automated Unit & Integration Testing", "Event-Driven Workflows", "SFTP Batch Pipelines"] }
+  ],
+  disprzSwe: [
+    { text:"Engineered and maintained C#/.NET Web API integrations across 6 external HR providers, enabling real-time Darwinbox data synchronization across 5 customer environments.", tags:["c#",".net","web api","rest","api","integration","backend","real-time"] },
+    { text:"Automated role-based training assignment and progression for 2 Honda technician cohorts using event-driven workflows gated on a 70% assessment threshold.", tags:["event-driven","async","workflow","c#",".net","automation","backend"] },
+    { text:"Built the BAGIC Talent Mart REST API integration to reliably dispatch learner completion payloads upon 100% training artifact completion.", tags:["rest","api","c#",".net","integration","webhook","backend"] },
+    { text:"Integrated eCornell course catalogs, certificates, and learner completion records via 3 automated SFTP ingestion pipelines.", tags:["sftp","batch","pipeline","integration","sql","data"] },
+    { text:"Modernized custom attributes across 3 .NET application layers (API, business logic, data access) alongside module-cloning updates, adding automated xUnit coverage to prevent regressions.", tags:["xunit","testing","automated test","ef core","sql","architecture",".net","c#"] }
+  ],
+  disprzIntern: [
+    { text:"Built a bulk-upload REST API for QuizV2 to streamline large-scale assessment imports.", tags:["rest","api",".net","c#","sql","backend"] },
+    { text:"Developed a cross-tenant cloning utility to replicate structured learning journeys across client instances, reducing manual setup effort.", tags:["c#",".net","sql","backend","multi-tenant"] }
+  ],
+  tactiiIntern: [
+    { text:"Implemented a Java-based attendance tracking module along with participation-request and wishlist features.", tags:["java","backend","api","sql"] }
+  ],
+  projects: [
+    { title:"Quiz Poll (Apr 2024)", text:"Full-stack quiz platform built with Spring Boot, Spring Security, JWT authentication, and React featuring role-based access control.", tags:["java","spring boot","react","javascript","jwt","security","full stack"] }
+  ],
+  education: "Master of Computer Applications (MCA) | B.S. Abdur Rahman Institute of Science and Technology | 2024"
+};
+
+function ensureCVState(){
+  if (!state.cv || typeof state.cv !== "object") state.cv = {};
+  if (typeof state.cv.company !== "string") state.cv.company = "";
+  if (typeof state.cv.role !== "string") state.cv.role = "Software Engineer";
+  if (typeof state.cv.country !== "string") state.cv.country = "United Kingdom";
+  if (typeof state.cv.jd !== "string") state.cv.jd = "";
+  return state.cv;
+}
+
+function analyzeJD(jdText){
+  const lower = (" " + (jdText || "").toLowerCase() + " ");
+  const matched = [];
+  const missing = [];
+  CV_KNOWN_SKILLS.forEach(sk => {
+    const found = sk.aliases.some(a => lower.includes(a));
+    if (found) {
+      if (sk.owned) matched.push(sk.key);
+      else missing.push(sk.key);
+    }
+  });
+  return { matched, missing };
+}
+
+function scoreBullet(bullet, jdLower){
+  if (!jdLower.trim()) return 0;
+  let score = 0;
+  bullet.tags.forEach(t => { if (jdLower.includes(t)) score += 2; });
+  return score;
+}
+
+function buildTailoredData(){
+  const c = ensureCVState();
+  const jdLower = (c.jd || "").toLowerCase();
+  const { matched, missing } = analyzeJD(c.jd);
+  const roleLabel = (c.role || "Software Engineer").trim();
+  const companyLabel = (c.company || "your engineering team").trim();
+
+  const summary = c.jd.trim()
+    ? `${roleLabel} with ~2 years of production experience building C#/.NET Web APIs, event-driven integrations, and React applications. Proven track record shipping reliable multi-provider REST/SFTP integrations, SQL Server backends, and automated xUnit test suites${matched.length ? " aligned with " + matched.slice(0,5).join(", ") : ""}. Seeking a full-time engineering role in ${c.country} with visa sponsorship.`
+    : `Software Engineer with ~2 years of production experience building C#/.NET Web APIs, event-driven HR/learning integrations, and React applications. Focused on reliable backend architecture, SQL performance, and automated testing. Open to full-time relocation to the UK, Netherlands, or Germany with visa sponsorship.`;
+
+  const sortedSwe = [...MASTER_CV.disprzSwe].sort((a,b) => scoreBullet(b, jdLower) - scoreBullet(a, jdLower));
+  const sortedIntern = [...MASTER_CV.disprzIntern].sort((a,b) => scoreBullet(b, jdLower) - scoreBullet(a, jdLower));
+
+  const visaLine = c.country === "United Kingdom"
+    ? "I am based in India, available for remote technical interviews immediately, and qualify under the UK Skilled Worker New Entrant route (under age 26 through Dec 2027)."
+    : c.country === "Netherlands"
+      ? "I am based in India, available for remote technical interviews immediately, and qualify for the Netherlands Highly Skilled Migrant (under-30) route."
+      : "I am based in India, available for remote technical interviews immediately, and qualify for the Germany EU Blue Card (IT shortage occupation route).";
+
+  const topBullets = sortedSwe.slice(0, 2).map(b => b.text).join(" ");
+  const coverLetter = `Dear ${companyLabel} Hiring Team,
+
+I am writing to apply for the ${roleLabel} position${c.company ? " at " + c.company : ""}. With ~2 years of professional software engineering experience at Disprz building production C#/.NET Web APIs, SQL Server-backed services, and React interfaces, I enjoy owning reliable backend integrations and measurable product delivery end-to-end.
+
+In my current role, I have delivered production integrations across 6 external HR providers with real-time synchronization across 5 customer environments, built event-driven workflows, and improved maintainability across 3 application layers with automated xUnit test coverage. ${topBullets}${missing.length ? " I am also actively deepening my hands-on experience in " + missing.slice(0,3).join(", ") + " alongside my core .NET, SQL, and TypeScript stack." : ""}
+
+${visaLine} Thank you for considering my application—I would welcome the opportunity to discuss how I can contribute to ${companyLabel}.
+
+Sincerely,
+${MASTER_CV.name}
+${MASTER_CV.contact}`;
+
+  return { summary, sortedSwe, sortedIntern, matched, missing, coverLetter };
+}
+
+function updateCVField(field, val){
+  const c = ensureCVState();
+  c[field] = val;
+  scheduleSave();
+  renderCV(false);
+}
+
+function copyText(text, label){
+  navigator.clipboard.writeText(text).then(() => alert(label + " copied to clipboard.")).catch(() => alert("Copy failed — select and copy manually."));
+}
+
+function copyTailoredResumeText(){
+  const d = buildTailoredData();
+  const txt = [
+    MASTER_CV.name,
+    MASTER_CV.contact,
+    "",
+    "SUMMARY",
+    d.summary,
+    "",
+    "TECHNICAL SKILLS",
+    ...MASTER_CV.skills.map(s => `- ${s.cat}: ${s.items.join(", ")}`),
+    "",
+    "EXPERIENCE",
+    "Software Engineer | Disprz | Chennai, India | Apr 2025 – Present",
+    ...d.sortedSwe.map(b => `- ${b.text}`),
+    "",
+    "Software Engineer Intern | Disprz | Chennai, India | Oct 2024 – Apr 2025",
+    ...d.sortedIntern.map(b => `- ${b.text}`),
+    "",
+    "Software Developer Intern | Tactii | Chennai, India | Apr 2023 – Dec 2023",
+    ...MASTER_CV.tactiiIntern.map(b => `- ${b.text}`),
+    "",
+    "PROJECTS",
+    ...MASTER_CV.projects.map(p => `- ${p.title}: ${p.text}`),
+    "",
+    "EDUCATION",
+    MASTER_CV.education
+  ].join("\n");
+  copyText(txt, "Tailored Resume");
+}
+
+function copyTailoredCoverLetter(){
+  copyText(buildTailoredData().coverLetter, "Cover Letter");
+}
+
+function copyLLMPolishPrompt(){
+  const c = ensureCVState();
+  const d = buildTailoredData();
+  const prompt = `Tailor my resume and cover letter strictly using ONLY my real experience below (do NOT invent any metrics, tools, or claims I didn't do). Target: ${c.role} at ${c.company || "[Company]"} (${c.country}, requires visa sponsorship).\n\nMY REAL EXPERIENCE:\n- Disprz SWE (Apr 2025–Present): ${d.sortedSwe.map(b=>b.text).join(" | ")}\n- Disprz Intern (Oct 2024–Apr 2025): ${d.sortedIntern.map(b=>b.text).join(" | ")}\n- Tactii Intern (Apr–Dec 2023): ${MASTER_CV.tactiiIntern[0].text}\n- Project: ${MASTER_CV.projects[0].text}\n- Education: ${MASTER_CV.education}\n\nJOB DESCRIPTION:\n${c.jd || "[Paste JD here]"}`;
+  copyText(prompt, "AI Polish Prompt");
+}
+
+function renderCV(rebuildInputs = true){
+  const root = document.getElementById("cv-content");
+  if (!root) return;
+  const c = ensureCVState();
+  const d = buildTailoredData();
+
+  if (rebuildInputs || !document.getElementById("cv-jd-input")) {
+    root.innerHTML = `
+      <div class="job-form no-print">
+        <div class="job-grid">
+          <label>Target Company<input id="cv-company-input" value="${esc(c.company)}" placeholder="e.g. Microsoft, Booking.com, Expedia" oninput="updateCVField('company', this.value)"></label>
+          <label>Target Role<input id="cv-role-input" value="${esc(c.role)}" placeholder="e.g. Software Engineer, Backend Engineer" oninput="updateCVField('role', this.value)"></label>
+          <label>Target Country<select id="cv-country-input" onchange="updateCVField('country', this.value)">
+            <option value="United Kingdom" ${c.country==="United Kingdom"?"selected":""}>United Kingdom (New Entrant &lt;26)</option>
+            <option value="Netherlands" ${c.country==="Netherlands"?"selected":""}>Netherlands (Kennismigrant &lt;30)</option>
+            <option value="Germany" ${c.country==="Germany"?"selected":""}>Germany (EU Blue Card IT)</option>
+          </select></label>
+          <div style="display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap">
+            <button class="btn-primary" style="padding:9px 12px;font-size:12px" onclick="window.print()">Print / Save PDF</button>
+            <button class="timer-btn" onclick="copyTailoredResumeText()">Copy Resume</button>
+            <button class="timer-btn" onclick="copyTailoredCoverLetter()">Copy Cover Letter</button>
+            <button class="timer-btn" onclick="copyLLMPolishPrompt()">Copy AI Prompt</button>
+          </div>
+          <label class="wide">Paste Job Description (JD) to auto-rank bullets, match keywords &amp; generate cover letter
+            <textarea id="cv-jd-input" class="cv-textarea" rows="5" placeholder="Paste the full JD here..." oninput="updateCVField('jd', this.value)">${esc(c.jd)}</textarea>
+          </label>
+        </div>
+        <div id="cv-kw-box"></div>
+      </div>
+
+      <div class="section-label no-print">Live 1-Page ATS Resume Preview (Print / Save PDF prints only this sheet)</div>
+      <div class="cv-preview" id="cv-preview-box"></div>
+
+      <div class="phase-card no-print" style="margin-top:1rem">
+        <div class="phase-header">
+          <span class="phase-badge" style="background:var(--purple-bg);color:var(--purple-text)">Auto-Tailored</span>
+          <span class="phase-title">Cover Letter Draft</span>
+          <button class="timer-btn" onclick="copyTailoredCoverLetter()">Copy</button>
+        </div>
+        <textarea id="cv-cover-output" class="cv-textarea" rows="10" readonly></textarea>
+      </div>
+    `;
+  }
+
+  const kwBox = document.getElementById("cv-kw-box");
+  if (kwBox) {
+    if (!c.jd.trim()) {
+      kwBox.innerHTML = `<div class="job-meta">Paste a JD above to see matched skills from your profile vs. gap keywords to study/prepare.</div>`;
+    } else {
+      const total = d.matched.length + d.missing.length;
+      const pct = total ? Math.round(d.matched.length / total * 100) : 0;
+      kwBox.innerHTML = `
+        <div class="job-meta"><strong>JD Keyword Match: ${pct}%</strong> (${d.matched.length} matched · ${d.missing.length} gap/prep keywords)</div>
+        <div class="cv-kw-list">
+          ${d.matched.map(k => `<span class="cv-kw hit">✓ ${esc(k)}</span>`).join("")}
+          ${d.missing.map(k => `<span class="cv-kw miss">Gap: ${esc(k)}</span>`).join("")}
+        </div>
+      `;
+    }
+  }
+
+  const preview = document.getElementById("cv-preview-box");
+  if (preview) {
+    preview.innerHTML = `
+      <h1>${esc(MASTER_CV.name)}</h1>
+      <div class="cv-contact">${esc(MASTER_CV.contact)}</div>
+      <h2>Summary</h2>
+      <p>${esc(d.summary)}</p>
+      <h2>Technical Skills</h2>
+      <ul>
+        ${MASTER_CV.skills.map(s => `<li><strong>${esc(s.cat)}:</strong> ${esc(s.items.join(", "))}</li>`).join("")}
+      </ul>
+      <h2>Experience</h2>
+      <div class="cv-role"><span>Software Engineer — Disprz</span><span>Apr 2025 – Present</span></div>
+      <div class="cv-sub">Chennai, India</div>
+      <ul>${d.sortedSwe.map(b => `<li>${esc(b.text)}</li>`).join("")}</ul>
+      <div class="cv-role"><span>Software Engineer Intern — Disprz</span><span>Oct 2024 – Apr 2025</span></div>
+      <div class="cv-sub">Chennai, India</div>
+      <ul>${d.sortedIntern.map(b => `<li>${esc(b.text)}</li>`).join("")}</ul>
+      <div class="cv-role"><span>Software Developer Intern — Tactii</span><span>Apr 2023 – Dec 2023</span></div>
+      <div class="cv-sub">Chennai, India</div>
+      <ul>${MASTER_CV.tactiiIntern.map(b => `<li>${esc(b.text)}</li>`).join("")}</ul>
+      <h2>Projects</h2>
+      <ul>${MASTER_CV.projects.map(p => `<li><strong>${esc(p.title)}:</strong> ${esc(p.text)}</li>`).join("")}</ul>
+      <h2>Education</h2>
+      <p>${esc(MASTER_CV.education)}</p>
+    `;
+  }
+
+  const coverOut = document.getElementById("cv-cover-output");
+  if (coverOut) coverOut.value = d.coverLetter;
+}
+
+// ══════════════════════════════════════════════
 // INIT
 // ══════════════════════════════════════════════
 async function init(){
@@ -2233,6 +2542,7 @@ async function init(){
   renderJobs();
   renderCoding();
   renderFocus();
+  renderCV();
   refreshLiveJobs(false);
 }
 
