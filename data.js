@@ -673,13 +673,13 @@ const MASTER_CV = {
   disprzSwe: [
     { text:"Co-designed a configuration-driven .NET 10 HRMS provider architecture (API contracts, sync flow, AES decryption, and integration-test harness) enabling supported HR providers to be onboarded through configuration across 100+ daily-synced tenants (up to 50k users/tenant).", tags:["c#",".net","web api","rest","api","integration","backend","aes","testing","architecture"] },
     { text:"Mitigated analytics read-replica lag in event-driven completion workflows by gating processing until events reached 30 seconds of age (paired with 3x retries) instead of duplicating SQL logic against the primary DB, verified with 9 parameterized xUnit tests.", tags:[".net","azure","azure functions","service bus","event-driven","xunit","testing","reliability"] },
-    { text:"Prevented potential cross-tenant token collisions by scoping OAuth/OTP Redis cache keys per tenant, and prevented dead-lettering caused by mis-triggered events missing completion timestamps.", tags:["redis","caching","service bus","event-driven","multi-tenant","oauth","reliability"] },
+    { text:"Prevented potential cross-tenant token collisions by aligning tenant-scoped OAuth/OTP Redis cache keys with service configuration, and prevented dead-lettering caused by mis-triggered completion events missing timestamps.", tags:["redis","caching","service bus","event-driven","multi-tenant","oauth","reliability"] },
     { text:"Built dual-dialect (SQL Server and PostgreSQL) backend services for 360-degree proficiency calculation and chunked account-inactivity locking.", tags:["sql","postgresql","backend"] },
-    { text:"Debugged live production incidents using Application Insights and Azure Data Explorer (ADX) logs, isolating sync, user-provisioning, and event-processing failures.", tags:["azure","production","debugging","logs"] },
-    { text:"Built the HRMS V2 frontend in React 18 and TypeScript (connector setup flow, integration settings, ADX sync-log views, and automated test suites).", tags:["react","typescript","javascript","frontend","testing","azure"] }
+    { text:"Hardened SSO sign-in reliability in SSOBridge (released in 2026.2.1) by adding null-safe tenant configuration checks across two Darwinbox entry points and handling inactive/locked account provisioning failures with regression tests.", tags:["sso","oauth","security","testing","xunit","backend"] },
+    { text:"Built the HRMS V2 frontend in React 18 and TypeScript using Redux Toolkit, TanStack Query, a typed fetch wrapper (timeouts & cancellation), dynamic auth/FTP/SFTP/S3 validation, duplicate-publish guards, and 17 Jest/React Testing Library test files.", tags:["react","typescript","javascript","frontend","testing","redux","tanstack"] }
   ],
   disprzIntern: [
-    { text:"Built a bulk-upload REST API for QuizV2 and expanded cross-tenant learning-journey cloning across servers, regions, and tenants.", tags:["rest","api",".net","c#","sql","backend","multi-tenant"] }
+    { text:"Built a QuizV2 Excel bulk-upload pipeline (stream parsing, multipart form-data upload, post-upload metadata commit) and expanded cross-tenant journey cloning using deterministic course GUIDs and module mapping.", tags:["rest","api",".net","c#","sql","backend","multi-tenant"] }
   ],
   tactiiIntern: [
     { text:"Implemented a Java-based attendance tracking module along with participation-request and wishlist features.", tags:["java","backend","api","sql"] }
