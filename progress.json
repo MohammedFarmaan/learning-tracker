@@ -39,7 +39,8 @@
     "currentDay": 1,
     "pathDone": {
       "day_1": {
-        "core": true
+        "core": true,
+        "design": true
       }
     }
   },
