@@ -29,7 +29,7 @@
       "2026-11-29": {
         "core": true,
         "dsa": true,
-        "design": true,
+        "design": false,
         "noai": true
       }
     },
