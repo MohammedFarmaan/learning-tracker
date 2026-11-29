@@ -298,6 +298,37 @@ const TARGET_COMPANIES = [
   { name:"Deliveroo", country:"UK", tier:"Tier 2", stack:"Go / Ruby / React / Kafka", url:"https://careers.deliveroo.co.uk/", note:"High-bar marketplace engineering; sponsors selectively." }
 ];
 
+const EU_UK_PLAYBOOKS = [
+  { company:"AWS / Amazon (Dublin & Berlin)", rounds:"180m OA (DSA + AI API debug + LP) → Tech Screen → 5 Onsites",
+    coding:"Medium DSA (Reorganize String, Matrix Binary Search, Heaps, Graphs) + Plain-editor LLD (Strategy pattern LRU/LFU).",
+    design:"15-min HLD stress tests (defend bottlenecks, SPOFs, caching, queues fast) + >70% Behavioral LPs with deep follow-ups.",
+    link:"https://leetcode.com/discuss/post/8623926/aws-dublin-sde-1-software-engineer-dubli-15my/" },
+  { company:"Booking.com (Amsterdam)", rounds:"HackerRank OA (Machine coding + DSA) → Coding → System Design → Culture",
+    coding:"CRUD API + Haversine closest-locations, Sliding Window, Sorting, BFS/DFS (Minimum Knight Moves).",
+    design:"Travel-tech HLD: Rating & Review System, Genius Loyalty Eligibility, Payment/Fraud architecture + commercial awareness.",
+    link:"https://leetcode.com/discuss/post/8595144/bookingcom-interview-experience-sde-2-fi-ddy8/" },
+  { company:"Delivery Hero (Berlin)", rounds:"HR → Codility/HackerRank OA → Backend Depth → Bar Raiser",
+    coding:"Medium-Hard DSA + Practical coding (e.g. recursive snake_case → camelCase nested JSON transform).",
+    design:"High-scale flash sales / millions-of-items campaign giveaways, Postgres optimization, Redis caching, queues.",
+    link:"https://leetcode.com/discuss/post/8281420/delivery-hero-sde-2-java-germany-by-xono-9s58/" },
+  { company:"CHECK24 (Germany)", rounds:"OOP / SQL Fundamentals → Whiteboard Architecture",
+    coding:"Core OOP, SQL indexing/joins, and clean code structure.",
+    design:"Layer-by-layer HLD (e.g. heavy-read URL Shortener: HTTP status codes, caching, DB indexing) + clear communication.",
+    link:"https://leetcode.com/discuss/post/8624588/check24-interview-full-stack-germany-by-8llxc/" },
+  { company:"Rippling (London SDE-2)", rounds:"Live Technical / Phone Screen → Onsite",
+    coding:"Driver-Delivery System (addDriver, recordDelivery, getTotalCost) — tests decimal money precision (avoid float bugs!).",
+    design:"Clean modular OOP, edge-case precision, and practical backend engineering.",
+    link:"https://leetcode.com/discuss/post/8375737/rippling-sde-2swe-2-london-technicalphon-b53r/" },
+  { company:"Microsoft (SDE-2, 3 YOE)", rounds:"OA (Number Theory + DP) → Virtual DSA & Design Rounds",
+    coding:"Tree traversal variants + practical DOM/engine coding (e.g. mini CSS query selector engine).",
+    design:"Deep dive on hardest past engineering challenges + scalable API/service design.",
+    link:"https://leetcode.com/discuss/post/8572881/microsoft-sde-2-interview-experience-3-y-c8by/" },
+  { company:"Adobe & Enterprise SaaS HLD", rounds:"System Design Handbook Guide",
+    coding:"Multi-tenant isolation (noisy-neighbor mitigation), IAM/SSO/RBAC.",
+    design:"Chunked/resumable uploads (S3 + CDN), CRDT/OT real-time collab, high-volume event telemetry pipelines.",
+    link:"https://www.systemdesignhandbook.com/guides/adobe-system-design-interview/" }
+];
+
 const CV_KNOWN_SKILLS = [
   { key:"C#", aliases:["c#","csharp"], owned:true },
   { key:".NET", aliases:[".net","dotnet","asp.net","aspnet",".net core"], owned:true },

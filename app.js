@@ -414,7 +414,7 @@ function cycleJob(id){
 }
 function deleteJob(id){ state.jobs = (state.jobs || []).filter(x => x.id !== id); scheduleSave(); renderCompanies(); }
 function renderCompanies(){
-  const bRoot = document.getElementById("bench-content"), cRoot = document.getElementById("co-content"), jRoot = document.getElementById("jobs-list");
+  const bRoot = document.getElementById("bench-content"), cRoot = document.getElementById("co-content"), pRoot = document.getElementById("playbooks-content"), jRoot = document.getElementById("jobs-list");
   if (bRoot) {
     bRoot.innerHTML = `<div class="table-wrap"><table class="data-table">
       <thead><tr><th>Hub</th><th>Median SWE TC (Levels.fyi)</th><th>Company Levels</th><th>2026 Visa Salary Bar</th></tr></thead>
@@ -429,6 +429,15 @@ function renderCompanies(){
         <td>${esc(c.country)}</td><td>${esc(c.tier)}</td><td>${esc(c.stack)}</td><td>${esc(c.note)}</td>
       </tr>`).join("")}</tbody>
     </table></div>`;
+  }
+  if (pRoot && typeof EU_UK_PLAYBOOKS !== "undefined") {
+    pRoot.innerHTML = EU_UK_PLAYBOOKS.map(pb => `<div class="callout" style="margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+        <strong>${esc(pb.company)}</strong>
+        <a href="${safeUrl(pb.link)}" target="_blank" rel="noopener" style="font-size:11px;color:var(--teal);text-decoration:underline">Source ↗</a>
+      </div>
+      <div style="font-size:12px"><strong>Rounds:</strong> ${esc(pb.rounds)}<br><strong>Coding/LLD:</strong> ${esc(pb.coding)}<br><strong>HLD/Culture:</strong> ${esc(pb.design)}</div>
+    </div>`).join("");
   }
   if (jRoot) {
     const jobs = state.jobs || [];
