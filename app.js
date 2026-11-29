@@ -149,6 +149,7 @@ function ensureFocus(){
   if (!state.focus || typeof state.focus !== "object") state.focus = {};
   if (!state.focus.checks) state.focus.checks = {};
   if (!state.focus.days) state.focus.days = {};
+  if (!state.focus.pathDone) state.focus.pathDone = {};
   if (!Array.isArray(state.focus.notes)) state.focus.notes = [];
   if (typeof state.focus.sessions !== "number") state.focus.sessions = 0;
   if (typeof state.focus.currentDay !== "number" || state.focus.currentDay < 1 || state.focus.currentDay > DAILY_PATH.length) state.focus.currentDay = 1;
@@ -183,13 +184,16 @@ function toggleFocusTimer(){
 function resetFocusTimer(){ setFocusTimer(focusTimerDuration); }
 function setStudyDay(d){ const f = ensureFocus(); f.currentDay = ((d - 1 + DAILY_PATH.length) % DAILY_PATH.length) + 1; scheduleSave(); renderToday(); }
 function toggleDailyBlock(key){
-  const f = ensureFocus(), k = todayKey();
-  f.days[k] = f.days[k] || {}; f.days[k][key] = !f.days[k][key];
+  const f = ensureFocus(), dk = "day_" + f.currentDay, k = todayKey();
+  f.pathDone[dk] = f.pathDone[dk] || {};
+  f.pathDone[dk][key] = !f.pathDone[dk][key];
+  f.days[k] = f.days[k] || {}; f.days[k].active = true;
   scheduleSave(); renderToday();
 }
 function completeAndAdvanceDay(){
-  const f = ensureFocus(), k = todayKey();
-  f.days[k] = { ...(f.days[k] || {}), core:true, dsa:true, design:true, noai:true };
+  const f = ensureFocus(), dk = "day_" + f.currentDay, k = todayKey();
+  f.pathDone[dk] = { ...(f.pathDone[dk] || {}), core:true, dsa:true, design:true, noai:true };
+  f.days[k] = f.days[k] || {}; f.days[k].active = true;
   f.currentDay = (f.currentDay % DAILY_PATH.length) + 1;
   scheduleSave(); renderToday();
 }
@@ -218,8 +222,8 @@ function calcStreak(days){
 function renderToday(){
   const root = document.getElementById("today-content");
   if (!root) return;
-  const f = ensureFocus(), k = todayKey(), td = f.days[k] || {};
-  const day = DAILY_PATH[f.currentDay - 1] || DAILY_PATH[0];
+  const f = ensureFocus(), day = DAILY_PATH[f.currentDay - 1] || DAILY_PATH[0];
+  const td = f.pathDone["day_" + day.day] || {};
   const next = DAILY_PATH[f.currentDay % DAILY_PATH.length];
   const daysLeftUK = Math.max(0, Math.ceil((new Date("2028-01-01T00:00:00Z") - new Date()) / 86400000));
 
