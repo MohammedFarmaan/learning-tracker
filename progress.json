@@ -29,7 +29,12 @@
     },
     "notes": [],
     "sessions": 0,
-    "currentDay": 2
+    "currentDay": 3
   },
-  "cv": {}
+  "cv": {
+    "company": "",
+    "role": "Software Engineer",
+    "country": "United Kingdom",
+    "jd": ""
+  }
 }
