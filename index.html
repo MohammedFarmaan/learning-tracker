@@ -1874,10 +1874,10 @@ const STUDY_PATH = [
     lc:[{id:56,n:"Merge Intervals",d:"medium",s:"merge-intervals",tags:"GitHub · Expedia · Amazon · Meta"}],
     deep:"EF Core change tracking vs AsNoTracking, split queries, and catching N+1 queries in logs.",
     output:"Refactor 1 query pattern to eliminate N+1 and compare SQL profiler output." },
-  { day:6, theme:"Design Data Structures + LRU & Caching",
-    lc:[{id:146,n:"LRU Cache",d:"medium",s:"lru-cache",tags:"Google · GitHub · Amazon · Microsoft · Expedia"}],
-    deep:"Implement LRU Cache (HashMap + Doubly Linked List) from scratch in C# & explain eviction policies.",
-    output:"Push your clean, unit-tested LRU Cache (xUnit) to GitHub." },
+  { day:6, theme:"LLD Patterns + LRU/LFU Cache (No IDE)",
+    lc:[{id:146,n:"LRU Cache",d:"medium",s:"lru-cache",tags:"Google · GitHub · Amazon · Microsoft · Expedia"},{id:460,n:"LFU Cache",d:"hard",s:"lfu-cache",tags:"Amazon · AWS Dublin LLD"}],
+    deep:"LLD in a plain text editor (no autocomplete): Strategy pattern with swappable LRU/LFU evictors + manual edge-case dry run.",
+    output:"Push clean C# Strategy-pattern LRU/LFU implementation + xUnit tests to GitHub." },
   { day:7, theme:"Weekly Review + UK/NL/DE Applications",
     lc:[{id:347,n:"Top K Frequent Elements",d:"medium",s:"top-k-frequent-elements",tags:"GitHub · Expedia · Amazon"}],
     deep:"Review Days 1–6: re-explain 3 concepts out loud without looking at notes.",
@@ -1906,10 +1906,10 @@ const STUDY_PATH = [
     lc:[{id:139,n:"Word Break",d:"medium",s:"word-break",tags:"GitHub · Amazon · Meta"}],
     deep:"WebApplicationFactory + Testcontainers: real PostgreSQL/SQL Server integration tests in .NET.",
     output:"Add 2 real DB integration tests (no mocking the DB) and push to GitHub." },
-  { day:14, theme:"Weekly Review + Mock Interview",
+  { day:14, theme:"Weekly Review + 15-Min HLD Stress Test",
     lc:[{id:102,n:"Binary Tree Level Order Traversal",d:"medium",s:"binary-tree-level-order-traversal",tags:"GitHub · Expedia · Amazon"}],
-    deep:"System Design 45-min dry run: Design a Rate Limiter or Notification Service end-to-end.",
-    output:"Apply to 5 UK/NL/DE roles + do 1 timed mock interview (Pramp / peer)." },
+    deep:"15-min HLD stress-test drill (AWS Dublin style): Design a Rate Limiter or Notification Service & defend bottlenecks, SPOFs, and scaling fast.",
+    output:"Apply to 5 UK/NL/DE/IE roles + do 1 timed mock interview (DSA + 2 LP follow-ups)." },
   { day:15, theme:"Sliding Window Hard + Dead-Letter Queues",
     lc:[{id:76,n:"Minimum Window Substring",d:"hard",s:"minimum-window-substring",tags:"Google · Expedia · Meta"}],
     deep:"Dead-Letter Queues (DLQ), poison messages, and exponential backoff + jitter.",
@@ -1930,14 +1930,14 @@ const STUDY_PATH = [
     lc:[{id:127,n:"Word Ladder",d:"hard",s:"word-ladder",tags:"Google · Expedia · Amazon"}],
     deep:"React reconciliation, memoization traps, and Vitest + React Testing Library.",
     output:"Write 3 meaningful React component tests (user flows, not implementation details)." },
-  { day:20, theme:"Grid BFS + STAR Stories (Disprz)",
+  { day:20, theme:"Grid BFS + Deep LP Behavioral Drill (70% Weight)",
     lc:[{id:1197,n:"Minimum Knight Moves",d:"medium",s:"minimum-knight-moves",tags:"Google · Expedia"}],
-    deep:"Polish 2-minute STAR stories for Darwinbox, eCornell SFTP, Honda workflows, and BAGIC API.",
-    output:"Record or write out your 4 STAR stories with metrics & trade-offs." },
-  { day:21, theme:"Cycle Capstone + Full Relocation Push",
+    deep:"Drill 4 Disprz STAR stories (Ownership, Dive Deep, Disagree & Commit, Deliver Results) with 3 aggressive 'Why?' follow-ups each.",
+    output:"Write out exact metrics, failures, and personal trade-offs for your 4 Disprz stories." },
+  { day:21, theme:"Cycle Capstone + 180-Min OA Simulation",
     lc:[{id:269,n:"Alien Dictionary",d:"hard",s:"alien-dictionary",tags:"Google · Amazon · Meta"}],
-    deep:"System Design 45-min dry run: Event-Driven Booking / Job Queue (DB + Redis + Queue).",
-    output:"Apply to 5–10 UK/NL/DE roles + review your 21-day streak & weak spots for Cycle 2." }
+    deep:"15-min HLD critique drill (Event-Driven Booking / Job Queue) + 180-min OA simulation (2 DSA + API debugging + work-style).",
+    output:"Apply to 5–10 UK/NL/DE/IE roles + review your 21-day streak & weak spots for Cycle 2." }
 ];
 
 const FOCUS_BENCHMARKS = [
@@ -1986,6 +1986,14 @@ const FOCUS_PILLARS = [
       "Debug a failing API/SQL bottleneck using logs, profiler, and stack trace without AI",
       "Deliver crisp 2-minute STAR stories on Disprz integrations (Darwinbox, eCornell, Honda, BAGIC)",
       "Pass 6+ live mock interviews (DSA, pairing, system design) before peak EU/UK loop"
+    ]},
+  { id:"awsbar", title:"6. Big Tech / AWS Dublin Bar (LLD, 15m HLD & 70% LP)", badge:"--amber-bg,--amber-text",
+    items:[
+      "Code LLD in a plain editor (no IDE): Strategy + Factory for extensible Cache (LRU/LFU), Rate Limiter, and Cart/Parking Lot",
+      "Pass a 15-minute HLD stress test: defend bottlenecks, caching, queues, read-replica lag, and failure modes under rapid critique",
+      "Prepare 6 deep LP STAR stories (Ownership, Dive Deep, Disagree & Commit, Deliver Results, Bias for Action, Learn & Be Curious)",
+      "Practice 3+ aggressive 'Why?' follow-ups per story (exact personal decision, metric, and what you'd do differently)",
+      "Complete 2 full 180-min OA simulations (2 DSA + API debugging/refactoring task + work-style assessment)"
     ]}
 ];
 
@@ -2226,6 +2234,21 @@ function renderFocus(){
         </tbody>
       </table>
       <div class="job-meta" style="margin-top:8px">Source: Levels.fyi (12-month SWE percentiles &amp; company levels) + 2026 UK/NL/DE immigration thresholds. Halal-only filter: target product &amp; engineering-led tech firms only.</div>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-header">
+        <span class="phase-badge" style="background:var(--hard-bg);color:var(--hard-text)">Nov 2026 Reality Check</span>
+        <span class="phase-title">AWS Dublin SDE-1 Bar (8 Rounds · 1.5 Months)</span>
+        <a class="link-pill" href="https://leetcode.com/discuss/post/8623926/aws-dublin-sde-1-software-engineer-dubli-15my/" target="_blank" rel="noopener">Read Post ↗</a>
+      </div>
+      <div class="framework-box" style="margin-top:0">
+        <strong>Why a 3.3 YOE Tier-1 SDE-2 still got rejected:</strong><br>
+        • <strong>180-min OA:</strong> DSA + Work-Style + AI-assisted API writing/debugging.<br>
+        • <strong>&gt;70% Behavioral (LPs):</strong> 5 onsite rounds with deep, aggressive follow-ups on every STAR story.<br>
+        • <strong>Plain-Editor LLD:</strong> Strategy pattern + extensible LRU/LFU evictors coded without IDE autocomplete.<br>
+        • <strong>15-min HLD Stress Test:</strong> Rejection came down to a short 15-min HLD critique block—prepare to defend scaling &amp; failure modes fast.
+      </div>
     </div>
   `;
 
