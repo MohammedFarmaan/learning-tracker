@@ -477,8 +477,8 @@ function buildTailoredData(){
   const c = ensureCV(), jdLower = (c.jd || "").toLowerCase(), { matched, missing } = analyzeJD(c.jd);
   const roleLabel = (c.role || "Software Engineer").trim(), companyLabel = (c.company || "your engineering team").trim();
   const summary = c.jd.trim()
-    ? `${roleLabel} with ~2 years of production experience building C#/.NET Web APIs, .NET 8 Azure Functions, event-driven integrations, and React applications${matched.length ? " aligned with " + matched.slice(0,5).join(", ") : ""}. Seeking a full-time engineering role in ${c.country} with visa sponsorship.`
-    : `Software Engineer with ~2 years of production experience building C#/.NET Web APIs, .NET 8 Azure Functions, event-driven HR/learning integrations, and React applications. Open to full-time relocation to the UK, Netherlands, or Germany with visa sponsorship.`;
+    ? `${roleLabel} (~2 years of experience including Disprz internship) building multi-tenant .NET services, event-driven Azure workflows, and React/TypeScript applications${matched.length ? " aligned with " + matched.slice(0,5).join(", ") : ""}. Experience includes config-driven HR integrations, reliability fixes in event-driven workflows, and production debugging.`
+    : `Backend & Full-Stack Software Engineer (~2 years of experience including Disprz internship) building multi-tenant .NET services, event-driven Azure workflows, and React/TypeScript applications. Experience includes config-driven HR integrations, reliability fixes in event-driven workflows, and production debugging.`;
   const sortedSwe = [...MASTER_CV.disprzSwe].sort((a,b) => scoreBullet(b, jdLower) - scoreBullet(a, jdLower));
   const sortedIntern = [...MASTER_CV.disprzIntern].sort((a,b) => scoreBullet(b, jdLower) - scoreBullet(a, jdLower));
   const visaLine = c.country === "United Kingdom"

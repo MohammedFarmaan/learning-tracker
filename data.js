@@ -663,22 +663,23 @@ const CV_KNOWN_SKILLS = [
 
 const MASTER_CV = {
   name: "Mohammed Farmaan K",
-  contact: "Chennai, India (Open to Relocation: UK / Netherlands / Germany — Requires Visa Sponsorship) | +91 99443 03601 | mohammed.farmaan.k@gmail.com | https://github.com/MohammedFarmaan | [LinkedIn URL]",
+  contact: "Chennai, India (Open to Relocation: UK / Netherlands / Germany — Requires Visa Sponsorship) | +91 99443 03601 | mohammed.farmaan.k@gmail.com | https://github.com/MohammedFarmaan",
   skills: [
     { cat:"Backend & Distributed", items:["C#", ".NET 8 / .NET 10", "ASP.NET Core Web API", "Azure Functions", "Azure Service Bus", "Event Grid", "Entity Framework Core", "Java (Spring Boot)"] },
     { cat:"Frontend", items:["React 18", "TypeScript", "JavaScript (ES6+)"] },
-    { cat:"Databases & Caching", items:["SQL Server", "PostgreSQL", "Redis", "Azure Data Explorer (ADX)", "Kubernetes / Argo Workflows"] },
+    { cat:"Databases & Ops", items:["SQL Server", "PostgreSQL", "Redis", "Azure Data Explorer (ADX)", "Application Insights"] },
     { cat:"Testing & Reliability", items:["xUnit", "Integration Testing", "OAuth 2.0", "AES Encryption", "Multi-Tenant SaaS"] }
   ],
   disprzSwe: [
-    { text:"Co-designed a configuration-driven .NET 10 HRMS provider architecture (API contracts, sync flow, AES decryption, and integration-test harness) enabling new HR integrations to be onboarded via config without code changes across 100+ daily-synced tenants (up to 50k+ users/tenant).", tags:["c#",".net","web api","rest","api","integration","backend","aes","testing","architecture"] },
-    { text:"Resolved analytics read-replica lag in event-driven completion workflows by gating processing until events reached 30 seconds of age (with timezone-offset handling), preventing stale-data sync failures and verified with 9 parameterized xUnit tests.", tags:[".net","azure","azure functions","service bus","event-driven","xunit","testing","reliability"] },
-    { text:"Hardened multi-tenant reliability by scoping OAuth/OTP Redis cache keys per tenant (dbPointer) to prevent cross-tenant collisions and guarding against missing completion timestamps to eliminate Service Bus dead-lettering.", tags:["redis","caching","service bus","event-driven","multi-tenant","oauth","reliability"] },
-    { text:"Built dual-dialect (SQL Server & PostgreSQL) backend services for 360° proficiency calculation and chunked recurring inactivity locking, and debugged live production incidents using Application Insights and ADX logs.", tags:["sql","postgresql","azure","backend","production","debugging"] },
-    { text:"Built the HRMS V2 frontend independently in React 18 and TypeScript (connector setup flow, integration settings, ADX sync-log views, and automated test suites) to replace manual engineering onboarding.", tags:["react","typescript","javascript","frontend","testing","azure"] }
+    { text:"Co-designed a configuration-driven .NET 10 HRMS provider architecture (API contracts, sync flow, AES decryption, and integration-test harness) enabling supported HR providers to be onboarded through configuration across 100+ daily-synced tenants (up to 50k users/tenant).", tags:["c#",".net","web api","rest","api","integration","backend","aes","testing","architecture"] },
+    { text:"Mitigated analytics read-replica lag in event-driven completion workflows by gating processing until events reached 30 seconds of age (with timezone-offset handling), reducing stale-data sync failures and verified with 9 parameterized xUnit tests.", tags:[".net","azure","azure functions","service bus","event-driven","xunit","testing","reliability"] },
+    { text:"Prevented potential cross-tenant token collisions by scoping OAuth/OTP Redis cache keys per tenant, and prevented dead-lettering caused by mis-triggered events missing completion timestamps.", tags:["redis","caching","service bus","event-driven","multi-tenant","oauth","reliability"] },
+    { text:"Built dual-dialect (SQL Server and PostgreSQL) backend services for 360-degree proficiency calculation and chunked account-inactivity locking.", tags:["sql","postgresql","backend"] },
+    { text:"Debugged live production incidents using Application Insights and Azure Data Explorer (ADX) logs, isolating sync, user-provisioning, and event-processing failures.", tags:["azure","production","debugging","logs"] },
+    { text:"Built the HRMS V2 frontend in React 18 and TypeScript (connector setup flow, integration settings, ADX sync-log views, and automated test suites).", tags:["react","typescript","javascript","frontend","testing","azure"] }
   ],
   disprzIntern: [
-    { text:"Built a bulk-upload REST API for QuizV2 and expanded cross-tenant Disprz Originals journey cloning across servers, regions, and tenants.", tags:["rest","api",".net","c#","sql","backend","multi-tenant"] }
+    { text:"Built a bulk-upload REST API for QuizV2 and expanded cross-tenant learning-journey cloning across servers, regions, and tenants.", tags:["rest","api",".net","c#","sql","backend","multi-tenant"] }
   ],
   tactiiIntern: [
     { text:"Implemented a Java-based attendance tracking module along with participation-request and wishlist features.", tags:["java","backend","api","sql"] }
