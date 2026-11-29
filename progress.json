@@ -41,7 +41,8 @@
       "day_1": {
         "core": true,
         "design": true,
-        "noai": true
+        "noai": true,
+        "dsa": true
       }
     }
   },
