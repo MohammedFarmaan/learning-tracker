@@ -25,11 +25,17 @@
         "dsa": true,
         "deep": true,
         "out": true
+      },
+      "2026-11-29": {
+        "core": true,
+        "dsa": true,
+        "design": true,
+        "noai": true
       }
     },
     "notes": [],
     "sessions": 0,
-    "currentDay": 1
+    "currentDay": 6
   },
   "cv": {
     "company": "",
