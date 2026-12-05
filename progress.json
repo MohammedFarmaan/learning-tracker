@@ -50,7 +50,8 @@
       "day_2": {
         "core": true,
         "dsa": true,
-        "design": true
+        "design": true,
+        "noai": true
       }
     }
   },
