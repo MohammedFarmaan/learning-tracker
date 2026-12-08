@@ -63,7 +63,8 @@
         "design": true
       },
       "day_4": {
-        "core": true
+        "core": true,
+        "dsa": true
       }
     }
   },
