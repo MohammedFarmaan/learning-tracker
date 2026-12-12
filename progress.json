@@ -65,7 +65,8 @@
       "day_4": {
         "core": true,
         "design": true,
-        "dsa": true
+        "dsa": true,
+        "noai": true
       }
     }
   },
