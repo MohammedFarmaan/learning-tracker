@@ -79,9 +79,9 @@
       },
       "day_6": {
         "core": false,
-        "dsa": true,
-        "design": true,
-        "noai": true
+        "dsa": false,
+        "design": false,
+        "noai": false
       }
     }
   },
