@@ -38,6 +38,9 @@
       },
       "2026-12-12": {
         "active": true
+      },
+      "2026-12-20": {
+        "active": true
       }
     },
     "notes": [],
@@ -67,6 +70,9 @@
         "design": true,
         "dsa": true,
         "noai": true
+      },
+      "day_5": {
+        "core": true
       }
     }
   },
