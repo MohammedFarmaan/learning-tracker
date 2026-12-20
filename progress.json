@@ -72,7 +72,8 @@
         "noai": true
       },
       "day_5": {
-        "core": true
+        "core": true,
+        "dsa": true
       }
     }
   },
