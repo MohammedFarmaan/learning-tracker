@@ -10,7 +10,8 @@
     "group-anagrams": true,
     "longest-substring-without-repeating-characters": true,
     "best-time-to-buy-and-sell-stock": true,
-    "3sum": true
+    "3sum": true,
+    "two-sum-ii-input-array-is-sorted": true
   },
   "sd": {},
   "amina": {},
