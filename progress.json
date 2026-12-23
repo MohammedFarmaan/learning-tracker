@@ -9,7 +9,8 @@
     "valid-parentheses": true,
     "group-anagrams": true,
     "longest-substring-without-repeating-characters": true,
-    "best-time-to-buy-and-sell-stock": true
+    "best-time-to-buy-and-sell-stock": true,
+    "3sum": true
   },
   "sd": {},
   "amina": {},
