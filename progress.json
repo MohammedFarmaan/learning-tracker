@@ -8,7 +8,8 @@
     "most-common-word": true,
     "valid-parentheses": true,
     "group-anagrams": true,
-    "longest-substring-without-repeating-characters": true
+    "longest-substring-without-repeating-characters": true,
+    "best-time-to-buy-and-sell-stock": true
   },
   "sd": {},
   "amina": {},
@@ -45,7 +46,7 @@
     },
     "notes": [],
     "sessions": 0,
-    "currentDay": 6,
+    "currentDay": 5,
     "pathDone": {
       "day_1": {
         "core": true,
