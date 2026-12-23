@@ -85,7 +85,7 @@
       },
       "day_6": {
         "core": true,
-        "dsa": false,
+        "dsa": true,
         "design": false,
         "noai": false
       }
