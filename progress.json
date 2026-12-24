@@ -90,7 +90,7 @@
         "core": true,
         "dsa": true,
         "design": true,
-        "noai": false
+        "noai": true
       }
     }
   },
