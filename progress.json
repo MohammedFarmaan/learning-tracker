@@ -91,6 +91,9 @@
         "dsa": true,
         "design": true,
         "noai": true
+      },
+      "day_7": {
+        "core": true
       }
     }
   },
