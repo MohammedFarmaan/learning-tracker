@@ -11,7 +11,8 @@
     "longest-substring-without-repeating-characters": true,
     "best-time-to-buy-and-sell-stock": true,
     "3sum": true,
-    "two-sum-ii-input-array-is-sorted": true
+    "two-sum-ii-input-array-is-sorted": true,
+    "merge-intervals": true
   },
   "sd": {},
   "amina": {},
@@ -57,7 +58,7 @@
     },
     "notes": [],
     "sessions": 0,
-    "currentDay": 7,
+    "currentDay": 8,
     "pathDone": {
       "day_1": {
         "core": true,
