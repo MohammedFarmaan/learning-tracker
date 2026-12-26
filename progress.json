@@ -113,7 +113,8 @@
         "design": true
       },
       "day_9": {
-        "core": true
+        "core": true,
+        "design": true
       }
     }
   },
