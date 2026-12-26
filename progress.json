@@ -12,7 +12,8 @@
     "best-time-to-buy-and-sell-stock": true,
     "3sum": true,
     "two-sum-ii-input-array-is-sorted": true,
-    "merge-intervals": true
+    "merge-intervals": true,
+    "search-in-rotated-sorted-array": true
   },
   "sd": {},
   "amina": {},
