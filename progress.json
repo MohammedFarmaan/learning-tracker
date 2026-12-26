@@ -108,7 +108,8 @@
       },
       "day_8": {
         "core": true,
-        "dsa": true
+        "dsa": true,
+        "noai": true
       }
     }
   },
