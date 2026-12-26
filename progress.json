@@ -106,7 +106,8 @@
         "noai": true
       },
       "day_8": {
-        "core": true
+        "core": true,
+        "dsa": true
       }
     }
   },
