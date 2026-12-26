@@ -114,7 +114,8 @@
       },
       "day_9": {
         "core": true,
-        "design": true
+        "design": true,
+        "noai": true
       }
     }
   },
