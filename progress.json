@@ -65,7 +65,7 @@
     },
     "notes": [],
     "sessions": 0,
-    "currentDay": 9,
+    "currentDay": 10,
     "pathDone": {
       "day_1": {
         "core": true,
@@ -120,6 +120,9 @@
         "design": true,
         "noai": true,
         "dsa": true
+      },
+      "day_10": {
+        "core": true
       }
     }
   },
