@@ -126,7 +126,8 @@
       },
       "day_10": {
         "core": true,
-        "noai": true
+        "noai": true,
+        "design": true
       }
     }
   },
