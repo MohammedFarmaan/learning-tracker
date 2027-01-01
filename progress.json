@@ -142,7 +142,8 @@
         "dsa": true
       },
       "day_12": {
-        "core": true
+        "core": true,
+        "noai": true
       }
     }
   },
