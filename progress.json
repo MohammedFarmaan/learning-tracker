@@ -133,6 +133,9 @@
         "noai": true,
         "design": true,
         "dsa": true
+      },
+      "day_11": {
+        "core": true
       }
     }
   },
