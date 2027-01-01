@@ -14,7 +14,8 @@
     "two-sum-ii-input-array-is-sorted": true,
     "merge-intervals": true,
     "search-in-rotated-sorted-array": true,
-    "subarray-sum-equals-k": true
+    "subarray-sum-equals-k": true,
+    "add-two-numbers": true
   },
   "sd": {},
   "amina": {},
