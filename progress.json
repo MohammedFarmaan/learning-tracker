@@ -137,8 +137,9 @@
       },
       "day_11": {
         "core": true,
-        "noai": false,
-        "design": true
+        "noai": true,
+        "design": true,
+        "dsa": true
       }
     }
   },
