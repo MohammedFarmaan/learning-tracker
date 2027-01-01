@@ -13,7 +13,8 @@
     "3sum": true,
     "two-sum-ii-input-array-is-sorted": true,
     "merge-intervals": true,
-    "search-in-rotated-sorted-array": true
+    "search-in-rotated-sorted-array": true,
+    "subarray-sum-equals-k": true
   },
   "sd": {},
   "amina": {},
@@ -63,6 +64,9 @@
         "active": true
       },
       "2026-12-29": {
+        "active": true
+      },
+      "2027-01-01": {
         "active": true
       }
     },
@@ -127,7 +131,8 @@
       "day_10": {
         "core": true,
         "noai": true,
-        "design": true
+        "design": true,
+        "dsa": true
       }
     }
   },
